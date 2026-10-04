@@ -27,7 +27,6 @@ import com.anthropic.models.messages.StopReason;
 import com.anthropic.models.messages.StructuredMessage;
 import com.anthropic.models.messages.StructuredMessageCreateParams;
 import com.anthropic.models.messages.StructuredOutputConfig;
-import com.anthropic.models.messages.StructuredTextBlock;
 import com.anthropic.models.messages.TextBlockParam;
 import com.anthropic.models.messages.Usage;
 import com.candor.config.CandorProperties;
@@ -175,7 +174,7 @@ public class AnthropicAiGateway implements AiGateway {
             }
             T value = message.content().stream()
                     .flatMap(block -> block.text().stream())
-                    .map(StructuredTextBlock::text)
+                    .map(textBlock -> textBlock.text())
                     .findFirst()
                     .orElseThrow(() -> AiException.retryable("ai_empty", "The AI returned an empty reply. Retrying.",
                             null, null));

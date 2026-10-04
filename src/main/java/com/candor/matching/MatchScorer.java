@@ -61,7 +61,7 @@ public final class MatchScorer {
         List<String> keywordsToAdd = Stream.concat(
                         requirements.stream().filter(r -> r.status() == Status.MISSING && r.importance() == Importance.REQUIRED),
                         requirements.stream().filter(r -> r.status() == Status.MISSING && r.importance() == Importance.PREFERRED))
-                .map(Requirement::name)
+                .map(r -> r.name())
                 .toList();
 
         String tailoredSummary = trim(draft.tailoredSummary());
@@ -98,7 +98,7 @@ public final class MatchScorer {
 
             Status status = Status.parse(claim.status());
             List<String> aliases = orEmpty(claim.aliases()).stream()
-                    .filter(Objects::nonNull).map(String::strip).filter(a -> !a.isEmpty())
+                    .filter(Objects::nonNull).map(a -> a.strip()).filter(a -> !a.isEmpty())
                     .limit(MAX_ALIASES).toList();
             String evidence = status == Status.MISSING ? "" : trim(claim.evidence());
 
@@ -172,7 +172,7 @@ public final class MatchScorer {
     }
 
     private static List<String> cleanList(List<String> items, int max) {
-        return orEmpty(items).stream().filter(Objects::nonNull).map(String::strip)
+        return orEmpty(items).stream().filter(Objects::nonNull).map(s -> s.strip())
                 .filter(s -> !s.isEmpty()).limit(max).toList();
     }
 

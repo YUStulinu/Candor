@@ -45,7 +45,7 @@ class MatchScorerTest {
 
         MatchResult result = MatchScorer.score(draft, CV);
         Map<String, Status> status = result.requirements().stream()
-                .collect(Collectors.toMap(Requirement::name, Requirement::status));
+                .collect(Collectors.toMap(r -> r.name(), r -> r.status()));
 
         assertThat(result.requirements()).as("duplicate requirement removed").hasSize(5);
         assertThat(status.get("TypeScript")).as("the AI missed it; the CV has it").isEqualTo(Status.MATCH);

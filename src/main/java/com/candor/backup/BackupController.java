@@ -43,7 +43,7 @@ class BackupController {
     @PostMapping(path = "/import", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @RateLimited(LimitKind.UPLOAD)
     BackupService.ImportSummary importBackup(@AuthenticationPrincipal AuthenticatedUser user,
-                                             @RequestParam("file") MultipartFile file) throws IOException {
+                                             @RequestParam MultipartFile file) throws IOException {
         if (file.isEmpty()) {
             throw ApiException.badRequest("no_file", "Choose a backup file to restore.");
         }

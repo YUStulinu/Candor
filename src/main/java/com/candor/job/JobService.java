@@ -105,7 +105,7 @@ public class JobService {
         List<JobApplication> column = jobs.findByUserIdAndStatusOrderBySortOrder(userId, status).stream()
                 .filter(other -> !other.getId().equals(job.getId()))
                 .toList();
-        double[] positions = column.stream().mapToDouble(JobApplication::getSortOrder).toArray();
+        double[] positions = column.stream().mapToDouble(other -> other.getSortOrder()).toArray();
 
         OptionalDouble position = BoardOrdering.positionAt(positions, index);
         if (position.isEmpty()) {

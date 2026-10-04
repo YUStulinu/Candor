@@ -49,8 +49,8 @@ class CvController {
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @RateLimited(LimitKind.UPLOAD)
     ResponseEntity<CvSummary> upload(@AuthenticationPrincipal AuthenticatedUser user,
-                                     @RequestParam("file") MultipartFile file,
-                                     @RequestParam(value = "label", required = false) String label) throws IOException {
+                                     @RequestParam MultipartFile file,
+                                     @RequestParam(required = false) String label) throws IOException {
         if (file.isEmpty()) {
             throw ApiException.badRequest("no_file", "Choose a CV file to upload.");
         }

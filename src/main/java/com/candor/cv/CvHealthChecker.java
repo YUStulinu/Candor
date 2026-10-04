@@ -48,7 +48,7 @@ public final class CvHealthChecker {
         boolean hasLinkedIn = LINKEDIN.matcher(trimmed).find();
         List<String> sections = SECTIONS.entrySet().stream()
                 .filter(e -> e.getValue().matcher(normalized).find())
-                .map(Map.Entry::getKey)
+                .map(e -> e.getKey())
                 .toList();
 
         List<String> warnings = new ArrayList<>();

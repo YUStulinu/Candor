@@ -57,7 +57,7 @@ public class CoverLetterService {
         CoverLetter letter = letters.findByJobIdAndUserId(jobId, userId)
                 .orElseThrow(() -> ApiException.notFound("Cover letter"));
         CoverLetterOptions normalized = (options == null ? letter.getOptions() : options).normalized();
-        String cvText = cvs.findOptional(userId, letter.getCvId()).map(Cv::getText).orElse("");
+        String cvText = cvs.findOptional(userId, letter.getCvId()).map(cv -> cv.getText()).orElse("");
         letter.replace(subject == null ? "" : subject.strip(), body.strip(), normalized, letter.getCvId(),
                 uncheckedNumbers(body, cvText, normalized), clock.instant());
         return CoverLetterView.of(letter);

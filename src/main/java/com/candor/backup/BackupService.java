@@ -36,7 +36,6 @@ import com.candor.job.JobRepository;
 import com.candor.job.JobService;
 import com.candor.job.JobStatus;
 import com.candor.job.RestoredJob;
-import com.candor.job.StatusChange;
 import com.candor.job.StatusChangeRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -96,12 +95,12 @@ public class BackupService {
                 .toList();
 
         Map<UUID, List<HistoryEntry>> history = historyRepository.findByUserIdOrderByChangedAtAscIdAsc(userId).stream()
-                .collect(Collectors.groupingBy(StatusChange::getJobId,
+                .collect(Collectors.groupingBy(h -> h.getJobId(),
                         Collectors.mapping(h -> new HistoryEntry(h.getStatus(), h.getChangedAt()), Collectors.toList())));
         Map<UUID, JobAnalysis> analysisByJob = analyses.findByUserId(userId).stream()
-                .collect(Collectors.toMap(JobAnalysis::getJobId, Function.identity()));
+                .collect(Collectors.toMap(a -> a.getJobId(), Function.identity()));
         Map<UUID, CoverLetter> letterByJob = letters.findByUserId(userId).stream()
-                .collect(Collectors.toMap(CoverLetter::getJobId, Function.identity()));
+                .collect(Collectors.toMap(l -> l.getJobId(), Function.identity()));
 
         List<JobEntry> jobEntries = jobRepository.findByUserIdOrderByCreatedAt(userId).stream()
                 .map(job -> toEntry(job, history.getOrDefault(job.getId(), List.of()),
@@ -218,7 +217,7 @@ public class BackupService {
         List<RestoredJob.Move> history = e.history() == null ? List.of() : e.history().stream()
                 .filter(h -> h.status() != null)
                 .map(h -> new RestoredJob.Move(h.status(), h.at() == null ? now : h.at()))
-                .sorted(Comparator.comparing(RestoredJob.Move::at))
+                .sorted(Comparator.comparing((RestoredJob.Move m) -> m.at()))
                 .limit(200)
                 .toList();
         double order = Double.isFinite(e.order()) ? e.order() : 0;

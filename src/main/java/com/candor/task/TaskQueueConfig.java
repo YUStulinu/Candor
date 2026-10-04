@@ -29,7 +29,7 @@ public class TaskQueueConfig {
     TaskQueueConfig(AiTaskStore store, CandorProperties properties, MeterRegistry meters) {
         this.store = store;
         this.settings = properties.queue();
-        Gauge.builder("candor.ai.queue.depth", queueDepth, AtomicLong::get)
+        Gauge.builder("candor.ai.queue.depth", queueDepth, depth -> depth.get())
                 .description("AI tasks waiting to run, across all instances")
                 .register(meters);
     }

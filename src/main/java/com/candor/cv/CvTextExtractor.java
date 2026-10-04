@@ -68,7 +68,7 @@ public class CvTextExtractor {
         s = CONTROL_CHARS.matcher(s).replaceAll("");
         s = SPACES.matcher(s).replaceAll(" ");
         s = HYPHENATED_LINE_BREAK.matcher(s).replaceAll("$1$2");
-        s = Arrays.stream(s.split("\n", -1)).map(String::strip).collect(Collectors.joining("\n"));
+        s = Arrays.stream(s.split("\n", -1)).map(line -> line.strip()).collect(Collectors.joining("\n"));
         s = BLANK_LINES.matcher(s).replaceAll("\n\n");
         return s.strip();
     }
