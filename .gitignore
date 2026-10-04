@@ -1,0 +1,19 @@
+# Build output
+target/
+
+# Secrets and local configuration
+.env
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,125 @@
+{
+  "app": "jobtrail",
+  "version": 1,
+  "exportedAt": "2025-09-25T18:00:00.000Z",
+  "jobs": [
+    {
+      "id": "job_mfz1abcde",
+      "createdAt": "2025-09-18T10:00:00.000Z",
+      "updatedAt": "2025-09-20T10:00:00.000Z",
+      "company": "Current Co",
+      "role": "Backend Engineer",
+      "location": "Cluj",
+      "workMode": "hybrid",
+      "salary": "",
+      "seniority": "mid",
+      "link": "https://example.com/jobs/1",
+      "contact": "",
+      "notes": "Recruiter: Maria",
+      "description": "We need a backend engineer with Java, Spring Boot and PostgreSQL. Docker is a plus. Kubernetes is nice to have.",
+      "language": "en",
+      "appliedAt": "2025-09-20",
+      "followUpDate": "2025-09-27",
+      "status": "applied",
+      "order": -1000,
+      "history": [
+        { "status": "saved", "at": "2025-09-18T10:00:00.000Z" },
+        { "status": "applied", "at": "2025-09-20T10:00:00.000Z" }
+      ],
+      "cvId": "cv_mfz0xyz12",
+      "analysis": {
+        "score": 73,
+        "band": "good",
+        "byImportance": {
+          "required": { "total": 2, "match": 2, "partial": 0, "missing": 0 },
+          "preferred": { "total": 1, "match": 0, "partial": 0, "missing": 1 }
+        },
+        "requirements": [
+          { "name": "Java", "category": "hard_skill", "importance": "required", "status": "match", "evidence": "Java", "aliases": [], "note": "" },
+          { "name": "PostgreSQL", "category": "tool", "importance": "required", "status": "match", "evidence": "PostgreSQL", "aliases": ["Postgres"], "note": "" },
+          { "name": "Kubernetes", "category": "tool", "importance": "preferred", "status": "missing", "evidence": "", "aliases": [], "note": "" }
+        ],
+        "keywordsToAdd": ["Kubernetes"],
+        "strengths": ["Years of Java"],
+        "gaps": [{ "requirement": "Kubernetes", "advice": "Mention any container work." }],
+        "bulletSuggestions": [],
+        "tailoredSummary": "Backend developer focused on Java and PostgreSQL.",
+        "summaryUncheckedNumbers": [],
+        "atsTips": [],
+        "cvId": "cv_mfz0xyz12",
+        "cvLabel": "Backend CV",
+        "cvHash": "${CV_HASH}",
+        "jobHash": "${AD_HASH}",
+        "language": "auto",
+        "createdAt": "2025-09-20T11:00:00.000Z"
+      },
+      "coverLetter": {
+        "subject": "Application: Backend Engineer",
+        "letter": "Dear Hiring Team,\n\nI build Java services.\n\nAna Pop",
+        "options": { "tone": "warm", "length": "short", "language": "auto", "hiringManager": "", "notes": "" },
+        "cvId": "cv_mfz0xyz12",
+        "uncheckedNumbers": [],
+        "updatedAt": "2025-09-20T12:00:00.000Z"
+      }
+    },
+    {
+      "id": "job_mfz2fghij",
+      "createdAt": "2025-09-19T10:00:00.000Z",
+      "updatedAt": "2025-09-19T10:00:00.000Z",
+      "company": "Outdated Co",
+      "role": "Platform Engineer",
+      "location": "",
+      "workMode": "Remote-ish",
+      "salary": "",
+      "seniority": "",
+      "link": "javascript:alert(1)",
+      "contact": "",
+      "notes": "",
+      "description": "Platform engineering with Go and Terraform. The ad was edited after the analysis was made.",
+      "language": "",
+      "appliedAt": "",
+      "followUpDate": "",
+      "status": "saved",
+      "order": 0,
+      "history": [{ "status": "saved", "at": "2025-09-19T10:00:00.000Z" }],
+      "cvId": "cv_mfz0xyz12",
+      "analysis": {
+        "score": 20,
+        "band": "weak",
+        "byImportance": {
+          "required": { "total": 1, "match": 0, "partial": 0, "missing": 1 },
+          "preferred": { "total": 0, "match": 0, "partial": 0, "missing": 0 }
+        },
+        "requirements": [
+          { "name": "Go", "category": "hard_skill", "importance": "required", "status": "missing", "evidence": "", "aliases": ["Golang"], "note": "" }
+        ],
+        "keywordsToAdd": ["Go"],
+        "strengths": [],
+        "gaps": [],
+        "bulletSuggestions": [],
+        "tailoredSummary": "",
+        "summaryUncheckedNumbers": [],
+        "atsTips": [],
+        "cvId": "cv_mfz0xyz12",
+        "cvLabel": "Backend CV",
+        "cvHash": "${CV_HASH}",
+        "jobHash": "doesnotmatch",
+        "language": "auto",
+        "createdAt": "2025-09-19T11:00:00.000Z"
+      },
+      "coverLetter": null
+    }
+  ],
+  "cvs": [
+    {
+      "id": "cv_mfz0xyz12",
+      "createdAt": "2025-09-18T09:00:00.000Z",
+      "updatedAt": "2025-09-18T09:00:00.000Z",
+      "isDefault": true,
+      "label": "Backend CV",
+      "filename": "Ana Pop CV.pdf",
+      "text": "Ana Pop\nana@example.com +40 712 345 678\nExperience\nBackend developer: Java, Spring Boot, PostgreSQL.\nEducation\nBSc Computer Science\nSkills\nJava, SQL",
+      "health": { "words": 20, "hasEmail": true, "hasPhone": true, "hasLinkedIn": false, "sections": ["experience", "education", "skills"], "warnings": [] }
+    }
+  ]
+}

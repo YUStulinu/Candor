@@ -1,0 +1,10 @@
+# Normalize line endings in the repository; scripts that run on Linux must keep LF
+# even when checked out on Windows, or "/bin/sh^M: bad interpreter" follows.
+* text=auto
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.jar binary
+*.png binary
+*.pdf binary
+*.docx binary

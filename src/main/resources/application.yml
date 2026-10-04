@@ -1,0 +1,109 @@
+# Candor configuration.
+# Every value that differs between machines comes from an environment variable
+# (see .env.example); the defaults below suit local development.
+
+spring:
+  application:
+    name: candor
+  threads:
+    virtual:
+      enabled: false
+
+  # The application connects as an ordinary role (data access only, subject to
+  # row-level security). Flyway connects as the schema owner to run migrations.
+  datasource:
+    url: ${CANDOR_DB_URL:jdbc:postgresql://localhost:5432/candor}
+    username: ${CANDOR_DB_APP_USER:candor_app}
+    password: ${CANDOR_DB_APP_PASSWORD:candor_app}
+    hikari:
+      maximum-pool-size: ${CANDOR_DB_POOL_SIZE:10}
+      connection-timeout: 5000
+  flyway:
+    user: ${CANDOR_DB_OWNER_USER:candor_owner}
+    password: ${CANDOR_DB_OWNER_PASSWORD:candor_owner}
+    placeholders:
+      app_role: ${CANDOR_DB_APP_USER:candor_app}
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+
+  session:
+    jdbc:
+      initialize-schema: never
+      cleanup-cron: "0 */10 * * * *"
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  # Behind a reverse proxy, set CANDOR_FORWARD_HEADERS=native so client IPs
+  # (used by the login rate limit) come from X-Forwarded-For.
+  forward-headers-strategy: ${CANDOR_FORWARD_HEADERS:none}
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        name: CANDOR_SESSION
+        http-only: true
+        same-site: lax
+        # Set CANDOR_SECURE_COOKIES=true when the app is served over HTTPS.
+        secure: ${CANDOR_SECURE_COOKIES:false}
+
+# Health, metrics and Prometheus on a separate port that is not exposed publicly.
+management:
+  server:
+    port: ${MANAGEMENT_PORT:8081}
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+
+candor:
+  ai:
+    api-key: ${CANDOR_AI_API_KEY:${ANTHROPIC_API_KEY:}}
+    model: ${CANDOR_AI_MODEL:claude-opus-5-5}
+    effort: ${CANDOR_AI_EFFORT:medium}
+    max-tokens: 16000
+    timeout: 180s
+    sdk-max-retries: 1
+    fallbacks-enabled: true
+  queue:
+    worker-enabled: ${CANDOR_WORKER_ENABLED:true}
+    concurrency: ${CANDOR_WORKER_CONCURRENCY:4}
+    poll-interval: 2s
+    lease: 5m
+    max-attempts: 4
+    retry-base-delay: 5s
+    retry-max-delay: 5m
+    max-active-per-user: 3
+    daily-limit-per-user: ${CANDOR_AI_DAILY_LIMIT:60}
+    retention: 7d
+  rate-limits:
+    enabled: true
+    api: { capacity: 300, period: 1m }
+    auth: { capacity: 10, period: 1m }
+    ai: { capacity: 10, period: 1m }
+    upload: { capacity: 20, period: 1h }
+  security:
+    max-failed-logins: 5
+    lockout-duration: 15m
+
+logging:
+  pattern:
+    correlation: "[%X{requestId:-}%X{taskId:-}] "
+  level:
+    com.candor: INFO
+    org.hibernate.orm.deprecation: WARN
