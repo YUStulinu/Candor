@@ -308,3 +308,7 @@ Candor/
 
 3. Before the first push, run `git status` and check that `.env` is **not** listed. It is in `.gitignore`, so your API key and passwords stay on your computer.
 4. After the push, the **Actions** tab on GitHub shows the CI run: the full test suite against a real PostgreSQL, plus the Docker image build.
+
+---
+
+[Commit history](https://github.com/YUStulinu/Candor/commits/main/) · [Contributors](https://github.com/YUStulinu/Candor/graphs/contributors)
