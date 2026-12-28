@@ -312,3 +312,7 @@ Candor/
 ---
 
 [Commit history](https://github.com/YUStulinu/Candor/commits/main/) · [Contributors](https://github.com/YUStulinu/Candor/graphs/contributors)
+
+## License
+
+MIT ([LICENSE](LICENSE)).
